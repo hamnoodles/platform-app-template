@@ -17,12 +17,16 @@ name: myapp # change: app name
 # domain: shop.example.com
 # certificate: true
 
-# On the apps server the platform answers only requests from Germany, Austria, Switzerland,
-# Luxembourg and the Netherlands (the shops server has no geo-filter for now). Paths that foreign
-# services must call (webhooks) can be opened, each with everything below it; never "/". Only for
-# paths the app serves without the platform login (they check their own signature). Docs:
-# docs/operations.md, "Access from abroad".
+# The platform answers only requests from Germany, Austria, Switzerland, Luxembourg and the
+# Netherlands. Paths that foreign services must call (webhooks) can be opened, each with
+# everything below it; never "/". Only for paths the app serves without the platform login (they
+# check their own signature). Docs: docs/operations.md, "Access from abroad".
 # abroad_paths: [/webhooks/stripe]
+
+# Who geo-checks the explicit domain above: cloudflare (default) leaves it to the server (on the
+# shops server, requests through Cloudflare are left to Cloudflare's country rules); platform has
+# the platform's filter check it, also behind Cloudflare. From policy 2.6.0 (shops 1.2.0).
+# geo_check: platform
 
 # Sites that may show this app in a frame (https origins, at most 10); without it only the app
 # itself may (the server's default). From policy 2.5.0 (shops 1.1.0), workflow v1.4.0. Docs:

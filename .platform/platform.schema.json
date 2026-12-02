@@ -115,7 +115,7 @@
       "default": []
     },
     "abroad_paths": {
-      "description": "Paths on the app's own host reachable from outside Germany (webhooks of foreign services); a path opens itself and everything below it; not '/', no '.' or '..' segments.",
+      "description": "Paths on the app's host (its explicit domain if it has one) reachable from outside the allowed countries (webhooks of foreign services); a path opens itself and everything below it; not '/', no '.' or '..' segments.",
       "type": "array",
       "maxItems": 10,
       "uniqueItems": true,
@@ -129,6 +129,18 @@
         ]
       ],
       "default": []
+    },
+    "geo_check": {
+      "description": "Who geo-checks the explicit domain: platform = the platform's geo filter (behind Cloudflare it judges the visitor Cloudflare reports); cloudflare (default) = left to the server's setting: on a server whose explicit domains are checked by Cloudflare, requests through Cloudflare are not checked by the platform. Needs an explicit domain. From policy 2.6.0 (shops 1.2.0).",
+      "type": "string",
+      "enum": [
+        "platform",
+        "cloudflare"
+      ],
+      "default": "cloudflare",
+      "examples": [
+        "platform"
+      ]
     },
     "frame_ancestors": {
       "description": "Sites that may show this app in a frame: https origins (https://host or https://host:port, lower case, no path or wildcard), at most 10. Without it the server's default applies (normally only the app itself). From policy 2.5.0 (shops 1.1.0).",
