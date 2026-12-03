@@ -25,7 +25,10 @@ name: myapp # change: app name
 
 # Who geo-checks the explicit domain above: cloudflare (default) leaves it to the server (on the
 # shops server, requests through Cloudflare are left to Cloudflare's country rules); platform has
-# the platform's filter check it, also behind Cloudflare. From policy 2.6.0 (shops 1.2.0).
+# the platform's filter check it, also behind Cloudflare. Without an explicit domain, cloudflare
+# declares the app's own hostname as fronted by Cloudflare (e.g. a Cloudflare Worker fetches it);
+# on the shops server requests to it through Cloudflare are then left to Cloudflare too. From
+# policy 2.6.0 (shops 1.2.0).
 # geo_check: platform
 
 # Sites that may show this app in a frame (https origins, at most 10); without it only the app

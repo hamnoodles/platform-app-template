@@ -131,7 +131,7 @@
       "default": []
     },
     "geo_check": {
-      "description": "Who geo-checks the explicit domain: platform = the platform's geo filter (behind Cloudflare it judges the visitor Cloudflare reports); cloudflare (default) = left to the server's setting: on a server whose explicit domains are checked by Cloudflare, requests through Cloudflare are not checked by the platform. Needs an explicit domain. From policy 2.6.0 (shops 1.2.0).",
+      "description": "Who geo-checks the app's host. With an explicit domain: platform = the platform's geo filter (behind Cloudflare it judges the visitor Cloudflare reports); cloudflare (default) = left to the server's setting: on a server whose explicit domains are checked by Cloudflare, requests through Cloudflare are not checked by the platform. Without an explicit domain only cloudflare is allowed: it declares the app's own hostname as fronted by Cloudflare (e.g. a Cloudflare Worker), so on such a server requests to it through Cloudflare are left to Cloudflare too; leaving the field out keeps the own hostname checked by the platform. From policy 2.6.0 (shops 1.2.0).",
       "type": "string",
       "enum": [
         "platform",
