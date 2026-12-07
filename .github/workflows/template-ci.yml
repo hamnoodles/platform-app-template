@@ -16,7 +16,7 @@ env:
   # Same pin as POLICY_BUNDLE in hamnoodles/platform-workflows (.github/workflows/app.yml at v1);
   # changed by pull request with each policy release.
   POLICY_BUNDLE: >-
-    ghcr.io/svenm3/platform-policy:2.6.0@sha256:51b27b87a8ec4cdb32a9effb7b07c6a04ff8f1d1a093ac072fd3e5009a43ceef
+    ghcr.io/svenm3/platform-policy:2.7.0@sha256:7c5e83598824cb1a5de48a08a976991e687114eda2d4ab883b032a872404fcd9
   CONFTEST_IMAGE: >-
     openpolicyagent/conftest:v0.70.1@sha256:82f23e0e1f3faf2f3798f4b1974676c1aed96b05c6656ec6820435c31867c532
 
