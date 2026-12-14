@@ -155,6 +155,49 @@
       ],
       "default": []
     },
+    "geo_exceptions": {
+      "description": "Extra countries and address ranges for this app's host (and the login host if the app uses platform login), e.g. for a partner's webhooks from abroad. A request to the platform admin: nothing opens until the admin grants it in the operator console; removing a value withdraws it from the grant at the next deploy. Countries: ISO 3166-1 alpha-2 codes in upper case, at most 10. Ranges: public CIDR ranges written as network address (IPv4 /16 or narrower, IPv6 /32 or narrower), at most 20. reason: why the app needs it, 1-200 characters. From policy 2.8.0 (shops 1.4.0).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason"
+      ],
+      "properties": {
+        "countries": {
+          "type": "array",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "description": "Countries, ISO 3166-1 alpha-2 codes in upper case (e.g. BE), each once, at most 10."
+        },
+        "ranges": {
+          "type": "array",
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "description": "Public CIDR ranges as network address (e.g. 34.0.0.0/20), IPv4 /16 or narrower, IPv6 /32 or narrower, each once, at most 20."
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Why the app needs it (shown to the admin), 1-200 characters."
+        }
+      },
+      "examples": [
+        {
+          "countries": [
+            "BE"
+          ],
+          "reason": "Shopify webhooks from Google Cloud in Belgium"
+        }
+      ]
+    },
     "services": {
       "description": "Shared services the app uses. Removing one revokes access and keeps the data.",
       "type": "object",

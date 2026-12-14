@@ -31,6 +31,14 @@ name: myapp # change: app name
 # policy 2.6.0 (shops 1.2.0).
 # geo_check: platform
 
+# Extra countries or address ranges for this app only (e.g. a partner's webhooks from abroad): a
+# request to the platform admin, nothing opens until the admin grants it. Removing a value
+# withdraws it at the next deploy. From policy 2.8.0 (shops 1.4.0). Docs: docs/operations.md,
+# "Access from abroad".
+# geo_exceptions:
+#   countries: [BE]
+#   reason: "Shopify webhooks from Google Cloud in Belgium"
+
 # Sites that may show this app in a frame (https origins, at most 10); without it only the app
 # itself may (the server's default). From policy 2.5.0 (shops 1.1.0), workflow v1.4.0. Docs:
 # docs/operations.md, "Framing".
